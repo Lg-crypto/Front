@@ -1,6 +1,6 @@
 const text = document.getElementById("text");
 const message = document.getElementById("message");
-const send = document.getElementById("send");
+const send = document.getElementById("message-container");
 const websocket = new WebSocket("https://websocket-test-fuv6.onrender.com");
 
 let id;
@@ -8,6 +8,7 @@ let counter = 0;
 
 
 const sendMessage = (e) => {
+    e.preventDefault();
     const value = message.value;
     if (value) {
         websocket.send(value);
@@ -19,7 +20,7 @@ const sendMessage = (e) => {
 
 websocket.onopen = () => {
     console.log("Connected to the server");
-    send.addEventListener("click", sendMessage);
+    send.addEventListener("submit", (e)=>{sendMessage(e)});
 }
 
 websocket.onmessage = (event) => {
